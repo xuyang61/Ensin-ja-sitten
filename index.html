@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="fi"><head><meta charset="utf-8">
 <title>Ensin ja sitten</title>
-<meta name="claude:search" content="A first-then picture board for children. The child drags an action card into the green frame, an arrow flows to the second frame, and a right choice gets applause while a wrong one slides back. A teacher page sets the order of the actions, the languages (Finnish, English, Chinese) and the number of choices. Big picture cards on white with green frames. Also known as an ensin-sitten board, first-then board or visual sequencing game.">
+<meta name="claude:search" content="A first-then picture board for children. The child drags an action card into the green frame, an arrow flows to the second frame, and a right choice gets applause while a wrong one slides back. A teacher page sets the order of the actions, the languages (Finnish, English) and the number of choices. Big picture cards on white with green frames. Also known as an ensin-sitten board, first-then board or visual sequencing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--go:#2e9d4f;--ink:#1c1c1c;--sand:#f4ecdc;--line:#b9b2a3}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 Andika,"Noto Sans SC","PingFang SC",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 Andika,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,select{font:inherit;color:inherit;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:4px 14px;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #1565c0;outline-offset:2px}
 img{display:block;max-width:100%}
 .w{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2}
-.w [lang=fi]{font-weight:700}.w [lang=en],.i [lang=en]{color:#1256a8}.w [lang=zh],.i [lang=zh]{color:#7b2d8b}
+.w [lang=fi]{font-weight:700}.w [lang=en],.i [lang=en]{color:#1256a8}
 .i span+span::before{content:" / ";color:var(--ink)}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -73,7 +73,7 @@ img{display:block;max-width:100%}
 #list{list-style:none;margin:0;padding:0}
 #list li{display:grid;grid-template-columns:34px 76px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
 #list b{font-size:22px;text-align:right}#list img{height:62px;width:76px;object-fit:contain}
-#list .t{display:flex;flex-direction:column;line-height:1.25}#list .t [lang=en]{color:#1256a8}#list .t [lang=zh]{color:#7b2d8b}
+#list .t{display:flex;flex-direction:column;line-height:1.25}#list .t [lang=en]{color:#1256a8}
 #list .a{display:flex;gap:6px}#list .a button{width:44px;padding:0;font-size:18px}#list button:disabled{opacity:.25;cursor:default}
 #add{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}#add .card{touch-action:auto}
 .main{background:var(--go);color:#fff;border-color:var(--go)}
@@ -88,70 +88,70 @@ img{display:block;max-width:100%}
     <div><label class="l i" for="num" id="lnum"></label><select id="num"><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></div>
     <fieldset id="langs"><legend class="i" id="llang"></legend>
       <label class="c"><input type="checkbox" id="l-fi" value="fi"><span lang="fi">Suomi</span></label>
-      <label class="c"><input type="checkbox" id="l-en" value="en"><span lang="en">English</span></label>
-      <label class="c"><input type="checkbox" id="l-zh" value="zh"><span lang="zh">中文</span></label></fieldset>
+      <label class="c"><input type="checkbox" id="l-en" value="en"><span lang="en">English</span></label></fieldset>
   </div>
   <h2 class="i" id="lord"></h2><ol id="list"></ol>
   <p><button id="reset" class="i"></button></p>
   <h2 class="i" id="ladd"></h2><div id="add"></div>
   <p class="foot i" id="tfoot"></p>
-  <p class="foot">Kuvat / Images / 图片: Yang Xu-Hakala, Claude-avustajan kanssa / with the AI assistant Claude.</p>
+  <p class="foot">Kuvat / Images: Yang Xu-Hakala, Claude-avustajan kanssa / with the AI assistant Claude.</p>
 </main>
 
 <script>
 {
-const C={ // id:[file, fi, en, zh]
-tarjotin:['tarjotin.svg','Ota tarjotin','Take a tray','拿托盘'],
-valineet:['valineet.svg','Ota haarukka, veitsi ja lusikka','Take a fork, knife and spoon','拿叉子、刀子和勺子'],
-eteenpain:['eteenpain.svg','Kävele eteenpäin','Walk forward','往前走'],
-salaatti:['salaatti.svg','Ota salaattia','Take some salad','拿沙拉'],
-kastike:['kastike.svg','Lisää salaatinkastiketta','Add salad dressing','加沙拉酱'],
-paaruoka:['paaruoka.svg','Ota pääruokaa','Take the main course','拿主菜'],
-lautasliina:['lautasliina.svg','Ota lautasliina','Take a napkin','拿餐巾纸'],
-lasi:['lasi.svg','Ota lasi','Take a glass','拿杯子'],
-vesi:['vesi.svg','Ota vettä','Take some water','接水'],
-maito:['maito.svg','Ota maitoa','Take some milk','拿牛奶'],
-leipa:['leipa.svg','Ota leipää','Take some bread','拿面包'],
-voi:['voi.svg','Levitä voita','Spread the butter','涂黄油'],
-syo:['syo.svg','Syö rauhassa','Eat calmly','慢慢吃'],
-palauta:['palauta.svg','Palauta astiat','Return your dishes','收拾好餐具'],
-ulos:['ulos.svg','Kävele ulos','Walk out','走出来'],
-aamunavaus:['aamunavaus.jpg','Aamunavaus','Morning assembly','早会'],
-tehtava:['tehtavahetki.jpg','Tehtävähetki','Task time','做作业时间'],
-ulkoilu:['ulkoilu.jpg','Ulkoilu','Outdoor time','户外活动'],
-leikkipuisto:['leikkipuisto.jpg','Leikkipuisto','Playground','游乐场'],
-keinu:['keinu_lapsi.jpg','Keinu','Swing','荡秋千'],
-kavely:['kavely.jpg','Kävely','Walk','散步'],
-musiikki:['musiikki.jpg','Musiikki','Music','音乐'],
-tabletti:['tabletti.jpg','Tabletti','Tablet','平板电脑'],
-leikki:['leikki.jpg','Leikki','Play','玩耍'],
-valinta:['oma_valinta.jpg','Oma valinta','Free choice','自由选择'],
-valipala:['valipala.jpg','Välipala','Snack','点心'],
-lepo:['lepo.jpg','Lepo','Rest','休息'],
-toiminta:['toimintaterapia.jpg','Toimintaterapia','Occupational therapy','作业治疗'],
-kerho:['iltapaivakerho.jpg','Iltapäiväkerho','After-school club','课后班'],
-taksi:['taksi.jpg','Taksi','Taxi','出租车'],
-koti:['koti.jpg','Koti','Home','家']};
+const C={ // id:[file, fi, en]
+tarjotin:['tarjotin.svg','Ota tarjotin','Take a tray'],
+valineet:['valineet.svg','Ota haarukka, veitsi ja lusikka','Take a fork, knife and spoon'],
+eteenpain:['eteenpain.svg','Kävele eteenpäin','Walk forward'],
+salaatti:['salaatti.svg','Ota salaattia','Take some salad'],
+kastike:['kastike.svg','Lisää salaatinkastiketta','Add salad dressing'],
+paaruoka:['paaruoka.svg','Ota pääruokaa','Take the main course'],
+lautasliina:['lautasliina.svg','Ota lautasliina','Take a napkin'],
+lasi:['lasi.svg','Ota lasi','Take a glass'],
+vesi:['vesi.svg','Ota vettä','Take some water'],
+maito:['maito.svg','Ota maitoa','Take some milk'],
+leipa:['leipa.svg','Ota leipää','Take some bread'],
+voi:['voi.svg','Levitä voita','Spread the butter'],
+syo:['syo.svg','Syö rauhassa','Eat calmly'],
+palauta:['palauta.svg','Palauta astiat','Return your dishes'],
+ulos:['ulos.svg','Kävele ulos','Walk out'],
+aamunavaus:['aamunavaus.jpg','Aamunavaus','Morning assembly'],
+tehtava:['tehtavahetki.jpg','Tehtävähetki','Task time'],
+ulkoilu:['ulkoilu.jpg','Ulkoilu','Outdoor time'],
+leikkipuisto:['leikkipuisto.jpg','Leikkipuisto','Playground'],
+keinu:['keinu_lapsi.jpg','Keinu','Swing'],
+kavely:['kavely.jpg','Kävely','Walk'],
+musiikki:['musiikki.jpg','Musiikki','Music'],
+tabletti:['tabletti.jpg','Tabletti','Tablet'],
+leikki:['leikki.jpg','Leikki','Play'],
+valinta:['oma_valinta.jpg','Oma valinta','Free choice'],
+valipala:['valipala.jpg','Välipala','Snack'],
+lepo:['lepo.jpg','Lepo','Rest'],
+toiminta:['toimintaterapia.jpg','Toimintaterapia','Occupational therapy'],
+kerho:['iltapaivakerho.jpg','Iltapäiväkerho','After-school club'],
+taksi:['taksi.jpg','Taksi','Taxi'],
+koti:['koti.jpg','Koti','Home']};
 const SETS={
-lunch:{n:['Kouluruokailu','School lunch','学校午餐'],o:['tarjotin','valineet','eteenpain','salaatti','kastike','paaruoka','lautasliina','lasi','vesi','maito','leipa','voi','syo','palauta','ulos']},
-day:{n:['Koulupäivä','School day','在学校的一天'],o:['aamunavaus','tehtava','ulkoilu','musiikki','lepo','valinta','valipala','kerho','taksi','koti']}};
-const T={first:['Ensin','First','先'],then:['Sitten','Then','再'],
-pick:['Siirrä kuva vihreään ruutuun','Move a picture to the green frame','把图片放进绿色的框'],
-good:['Hienoa!','Well done!','真棒！'],again:['Kokeile toista kuvaa','Try another picture','再试一张'],
-next:['Seuraava','Next','下一组'],restart:['Alusta','Start again','重新开始'],done:['Kaikki valmista!','All done!','全部完成！'],
-teacher:['Opettaja','Teacher','老师'],child:['Oppilaan sivu','Pupil page','学生页面'],
-son:['Ääni päällä','Sound on','声音开'],soff:['Ääni pois','Sound off','声音关'],
-tt:['Opettajan sivu','Teacher page','教师页面'],
-help:['Laita toiminnot oikeaan järjestykseen. Oppilas etsii saman järjestyksen kuvilla.','Put the actions in the right order. The pupil finds the same order with pictures.','把活动按时间顺序排好，学生会用图片找出同样的先后顺序。'],
-set:['Aihe','Topic','主题'],num:['Kuvia valittavana','Pictures to choose from','可选图片数量'],lang:['Kielet','Languages','语言'],
-ord:['Järjestys','Order','顺序'],add:['Lisää kuva loppuun','Add a picture to the end','在最后加一张图片'],
-reset:['Palauta alkuperäinen järjestys','Restore the original order','恢复原来的顺序'],
-foot:['Järjestys tallentuu vain tälle laitteelle.','The order is saved on this device only.','顺序只保存在这台设备上。'],
-few:['Opettajan sivulla pitää olla vähintään kaksi kuvaa.','The teacher page needs at least two pictures.','教师页面至少要有两张图片。'],
-up:['Ylös','Up','上移'],down:['Alas','Down','下移'],rem:['Poista','Remove','删除']};
-const LG=['fi','en','zh'],$=i=>document.getElementById(i),KEY='ensin-sitten-1';
-let S={set:'lunch',langs:['fi','en','zh'],num:6,sound:true,order:{}};
+lunch:{n:['Kouluruokailu','School lunch'],o:['tarjotin','valineet','eteenpain','salaatti','kastike','paaruoka','lautasliina','lasi','vesi','maito','leipa','voi','syo','palauta','ulos']},
+day:{n:['Koulupäivä','School day'],o:['aamunavaus','tehtava','ulkoilu','musiikki','lepo','valinta','valipala','kerho','taksi','koti']}};
+const T={first:['Ensin','First'],then:['Sitten','Then'],
+pick:['Siirrä kuva vihreään ruutuun','Move a picture to the green frame'],
+good:['Hienoa!','Well done!'],again:['Kokeile toista kuvaa','Try another picture'],
+next:['Seuraava','Next'],restart:['Alusta','Start again'],done:['Kaikki valmista!','All done!'],
+teacher:['Opettaja','Teacher'],child:['Oppilaan sivu','Pupil page'],
+son:['Ääni päällä','Sound on'],soff:['Ääni pois','Sound off'],
+tt:['Opettajan sivu','Teacher page'],
+help:['Laita toiminnot oikeaan järjestykseen. Oppilas etsii saman järjestyksen kuvilla.','Put the actions in the right order. The pupil finds the same order with pictures.'],
+set:['Aihe','Topic'],num:['Kuvia valittavana','Pictures to choose from'],lang:['Kielet','Languages'],
+ord:['Järjestys','Order'],add:['Lisää kuva loppuun','Add a picture to the end'],
+reset:['Palauta alkuperäinen järjestys','Restore the original order'],
+foot:['Järjestys tallentuu vain tälle laitteelle.','The order is saved on this device only.'],
+few:['Opettajan sivulla pitää olla vähintään kaksi kuvaa.','The teacher page needs at least two pictures.'],
+up:['Ylös','Up'],down:['Alas','Down'],rem:['Poista','Remove']};
+const LG=['fi','en'],$=i=>document.getElementById(i),KEY='ensin-sitten-1';
+let S={set:'lunch',langs:['fi','en'],num:6,sound:true,order:{}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&SETS[o.set])S={...S,...o}}catch(e){}
+S.langs=LG.filter(l=>S.langs.includes(l));if(!S.langs.length)S.langs=[...LG];
 for(const k in SETS){const o=(S.order[k]||SETS[k].o).filter(c=>C[c]);S.order[k]=[...o]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const words=a=>LG.map((l,i)=>S.langs.includes(l)?`<span lang="${l}">${a[i]}</span>`:'').join('');

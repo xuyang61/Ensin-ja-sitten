@@ -1,6 +1,6 @@
-# Ensin ja sitten | First and Then | 先…再…
+# Ensin ja sitten | First and Then
 
-[Suomeksi](#suomeksi) · [English](#english) · [中文](#中文)
+[Suomeksi](#suomeksi) · [English](#english)
 
 ## Suomeksi
 
@@ -16,7 +16,7 @@ Ensin–sitten-taulu lapsille, jotka harjoittelevat toimintojen järjestystä ku
 ### Opettajan sivu
 
 - Järjestä, poista ja lisää toimintoja. Oppilaan vastaus tarkistetaan tätä järjestystä vasten.
-- Valitse kielet: suomi, englanti ja kiina, yksi tai useampi yhtä aikaa.
+- Valitse kielet: suomi, englanti tai molemmat.
 - Valitse, montako kuvaa lapsi näkee kerralla (2–8).
 - Kaksi valmista aihetta: kouluruokailu (15 vaihetta) ja koulupäivä (10 vaihetta).
 
@@ -55,7 +55,7 @@ A first–then board for children who practise the order of everyday actions wit
 ### Teacher page
 
 - Reorder, remove and add actions. The pupil's choice is checked against this order.
-- Choose the languages: Finnish, English and Chinese, one or several at once.
+- Choose the languages: Finnish, English or both.
 - Choose how many pictures the child sees at a time (2–8).
 - Two ready-made topics: school lunch (15 steps) and school day (10 steps).
 
@@ -80,45 +80,6 @@ Choose **Code → Download ZIP**, unzip the file and open `index.html` in a brow
 
 ---
 
-## 中文
+**Kuvat / Images:** Yang Xu-Hakala, tekoälyavustaja Clauden avulla / drawn with the AI assistant Claude. Maksuton ei-kaupalliseen opetuskäyttöön. / Free for non-commercial educational use.
 
-给孩子练习先后顺序的“先…再…”图片板。用浏览器打开，平板、手机和电脑都能用。
-
-### 学生页面
-
-1. 第一个框是绿色，孩子用手把图片拖进去，也可以点一下图片。
-2. 放对了有掌声，箭头开始流动，第二个框变成绿色。
-3. 放得不对，图片会弹回去，并有低沉的提示音。试过两次后，正确的图片会出现绿边。
-4. 两个框都放好后，点**下一组**。
-
-### 教师页面
-
-- 可以调整顺序、删除和添加活动，学生的选择按这个顺序判断。
-- 语言可选芬兰语、英语和汉语，一种或几种同时显示。
-- 可以设定孩子一次看到几张图片（2–8 张）。
-- 自带两套主题：学校午餐（15 步）和在学校的一天（10 步）。
-
-### 怎么用
-
-点 **Code → Download ZIP**，解压后用浏览器打开 `index.html`，`img` 文件夹要放在一起。不需要安装。
-
-### 为什么这么设计
-
-- **用绿色带路。** 同一时间只有一个框是绿色，孩子能看出图片该放哪里。
-- **顺序由老师定。** 每所学校取餐的路线可能不一样。
-- **不说“错”。** 提示语是“再试一张”。
-- **声音可以关。** ♪ 按钮能关掉掌声和其他声音。
-- **不一定要拖动。** 点一下或用键盘也可以。设备开启“减弱动态效果”时，动画会停止。
-
-### 边界
-
-- 这是课堂视觉支持，不是干预方案，没有经过效果评估，不做疗效承诺。
-- 没有做过正式的 WCAG 评估。
-- 顺序和设置只保存在当前设备的浏览器里。
-- 不询问也不保存学生姓名或其他个人信息。字体从 Google Fonts 加载。
-
----
-
-**Kuvat / Images / 图片:** Yang Xu-Hakala, tekoälyavustaja Clauden avulla / drawn with the AI assistant Claude / 借助 AI 助手 Claude 绘制。 Maksuton ei-kaupalliseen opetuskäyttöön. / Free for non-commercial educational use. / 免费，仅限非商业教学使用。
-
-**Tekijä / Author / 作者:** Yang Xu-Hakala, Helsinki
+**Tekijä / Author:** Yang Xu-Hakala, Helsinki
