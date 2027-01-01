@@ -9,7 +9,7 @@ Ensin–sitten-taulu lapsille, jotka harjoittelevat toimintojen järjestystä ku
 ### Oppilaan sivu
 
 1. Ensimmäinen ruutu on vihreä. Lapsi vetää siihen kuvan sormella tai napauttaa kuvaa.
-2. Kun kuva on oikea, kuuluu taputuksia, nuoli alkaa liikkua ja toinen ruutu muuttuu vihreäksi.
+2. Kun kuva on oikea, kuuluu iloinen sävelmä ja ilotulitus, nuoli alkaa liikkua ja toinen ruutu muuttuu vihreäksi.
 3. Jos kuva ei ole oikea, se palaa paikalleen ja kuuluu matala ääni. Kahden yrityksen jälkeen oikea kuva saa vihreän reunan.
 4. Kun molemmat ruudut ovat täynnä, painetaan **Seuraava**.
 
@@ -29,7 +29,7 @@ Valitse **Code → Download ZIP**, pura tiedosto ja avaa `index.html` selaimessa
 - **Vihreä väri ohjaa.** Vain yksi ruutu on kerrallaan vihreä, joten lapsi näkee, mihin kuva kuuluu.
 - **Opettaja päättää järjestyksen.** Ruokalan reitti voi olla eri kouluissa erilainen.
 - **Ei sanaa ”väärin”.** Palaute on ”Kokeile toista kuvaa”.
-- **Ääni on valinnainen.** ♪-painike sammuttaa taputukset ja muut äänet.
+- **Ääni on valinnainen.** ♪-painike sammuttaa kaikki äänet. Opettaja voi poistaa myös ilotulituksen ja konfetin käytöstä.
 - **Vetäminen ei ole pakollista.** Kuvan voi valita myös napauttamalla tai näppäimistöllä. Liikkuvat osat pysähtyvät, jos laitteessa on käytössä liikkeen vähennys.
 
 ### Rajaukset
@@ -48,7 +48,7 @@ A first–then board for children who practise the order of everyday actions wit
 ### Pupil page
 
 1. The first frame is green. The child drags a picture into it, or taps the picture.
-2. A right choice gets applause, an arrow starts to flow, and the second frame turns green.
+2. A right choice gets a happy tune and fireworks, an arrow starts to flow, and the second frame turns green.
 3. A picture that doesn't fit slides back with a low sound. After two tries the right picture gets a green edge.
 4. When both frames are full, press **Next**.
 
@@ -68,7 +68,7 @@ Choose **Code → Download ZIP**, unzip the file and open `index.html` in a brow
 - **Green leads the way.** Only one frame is green at a time, so the child can see where the picture goes.
 - **The teacher sets the order.** The route through the lunch line differs from school to school.
 - **Never the word "wrong".** The feedback is "Try another picture".
-- **Sound is optional.** The ♪ button turns off the applause and other sounds.
+- **Sound is optional.** The ♪ button turns off all sounds. The teacher can also switch off the fireworks and confetti.
 - **Dragging is not required.** Tapping and the keyboard work too. Motion stops when the device asks for reduced motion.
 
 ### Limits
