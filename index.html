@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<title>Ensin ja sitten</title>
+<meta name="claude:search" content="A first-then picture board for children. The child drags an action card into the green frame, an arrow flows to the second frame, and a right choice gets applause while a wrong one slides back. A teacher page sets the order of the actions, the languages (Finnish, English, Chinese) and the number of choices. Big picture cards on white with green frames. Also known as an ensin-sitten board, first-then board or visual sequencing game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--go:#2e9d4f;--ink:#1c1c1c;--sand:#f4ecdc;--line:#b9b2a3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 Andika,"Noto Sans SC","PingFang SC",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:4px 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #1565c0;outline-offset:2px}
+img{display:block;max-width:100%}
+.w{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2}
+.w [lang=fi]{font-weight:700}.w [lang=en],.i [lang=en]{color:#1256a8}.w [lang=zh],.i [lang=zh]{color:#7b2d8b}
+.i span+span::before{content:" / ";color:var(--ink)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#child{height:100%;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;user-select:none;-webkit-user-select:none}
+.top{display:flex;gap:10px;align-items:center;padding:10px 16px}
+.top h1{font-size:20px;margin:0;flex:1;line-height:1.15}
+#bar{display:flex;gap:4px;flex:1;max-width:340px}#bar i{flex:1;height:10px;border-radius:5px;background:#e4ddcf}#bar i.d{background:var(--go)}
+.stage{display:grid;grid-template-rows:minmax(0,1fr);min-height:0;grid-template-columns:minmax(0,1fr) clamp(44px,9vw,110px) minmax(0,1fr);gap:8px;padding:4px 16px;width:100%;max-width:1100px;margin:auto;height:100%;max-height:560px}
+.slot{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;border:5px dashed var(--line);border-radius:24px;padding:8px;background:#fff;transition:background .3s,border-color .3s}
+.slot h2{margin:0;font-size:clamp(15px,2.6vw,28px);text-align:center;line-height:1.2}
+.slot .pic{position:relative;min-height:0}.slot .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slot .cap{font-size:clamp(14px,2vw,22px);justify-content:center}
+.slot.go{border:7px solid var(--go);background:#dff5e4;animation:glow 1.6s ease-in-out infinite}
+.slot.ok{border:5px solid var(--ink)}
+.slot.over{background:#b6e8c2}
+@keyframes glow{50%{box-shadow:0 0 0 10px #2e9d4f33}}
+#flow{align-self:center;width:100%}#flow path{fill:#d8d2c5}
+#flow.run path{fill:var(--go);animation:run 1.2s linear infinite}#flow.run path:nth-child(2){animation-delay:.2s}#flow.run path:nth-child(3){animation-delay:.4s}
+@keyframes run{0%{opacity:.15;transform:translateX(-10px)}45%{opacity:1;transform:none}100%{opacity:.15;transform:translateX(10px)}}
+.say{min-height:60px;display:flex;gap:12px;align-items:center;justify-content:center;padding:6px 16px;font-size:17px;text-align:center}
+#next{background:var(--go);color:#fff;border-color:var(--go);font-size:19px;min-height:52px;padding:4px 24px}#next span{color:#fff!important}#next span::before{color:#fff!important}
+#pool{background:var(--sand);display:grid;gap:10px;padding:12px 16px max(12px,env(safe-area-inset-bottom));grid-template-columns:repeat(var(--c,3),minmax(0,170px));justify-content:center}
+.card{touch-action:none;border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;font-size:clamp(13px,1.6vw,16px)}
+.card img{height:clamp(56px,11vh,120px);object-fit:contain;pointer-events:none}
+.card.hint{border-color:var(--go);border-width:5px;padding:3px}
+.card.drag{position:fixed;z-index:9;margin:0;pointer-events:none;box-shadow:0 10px 24px #0004}
+.card.back{transition:transform .35s ease-out}
+.card.ghost{opacity:.25}
+@keyframes no{25%{transform:translateX(-10px)}50%{transform:translateX(9px)}75%{transform:translateX(-6px)}}
+.card.no{animation:no .4s}
+@media(min-width:700px){#pool{grid-template-columns:repeat(var(--n,6),minmax(0,170px))}}
+@media(max-width:699px){#child{min-height:660px}.top{padding:6px 12px}.top h1{font-size:16px}#bar{flex:none;width:70px;gap:2px}#bar i{height:8px}.stage{padding:2px 10px}.slot{border-radius:16px;padding:5px}.say{font-size:14px;line-height:1.25;min-height:54px;padding:4px 10px}#pool{gap:6px;padding:8px 8px max(8px,env(safe-area-inset-bottom))}.card{padding:4px 2px;font-size:13px;line-height:1.1}.card img{height:54px}}
+</style>
+<main id="child">
+  <header class="top"><h1 class="i" id="setname"></h1><div id="bar" role="img"></div>
+    <button id="snd" aria-pressed="true"></button><button id="toT"></button></header>
+  <div class="stage">
+    <section class="slot" id="s0"><h2 class="i"></h2><div class="pic"></div><div class="cap w"></div></section>
+    <svg id="flow" viewBox="0 0 100 80" aria-hidden="true"><path d="M4 8h16l20 32-20 32H4l20-32z"/><path d="M34 8h16l20 32-20 32H34l20-32z"/><path d="M64 8h16l20 32-20 32H64l20-32z"/></svg>
+    <section class="slot" id="s1"><h2 class="i"></h2><div class="pic"></div><div class="cap w"></div></section>
+  </div>
+  <div class="say"><span id="msg" class="i" aria-live="polite"></span><button id="next" class="i" hidden></button></div>
+  <div id="pool"></div>
+</main>
+
+<style>
+#teacher{max-width:900px;margin:auto;padding:14px 16px 48px}
+#teacher .top{flex-wrap:wrap}#teacher h1{flex-basis:260px;font-size:30px;line-height:1.1;margin:0;flex:1}#teacher h2{font-size:20px;margin:28px 0 8px}
+#teacher p{margin:6px 0;max-width:66ch}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;background:var(--sand);border-radius:16px;padding:16px;margin-top:14px}
+.opts fieldset{border:0;margin:0;padding:0}.opts legend,.opts .l{font-weight:700;display:block;padding:0;margin-bottom:4px}
+.opts label.c{display:flex;gap:10px;align-items:center;min-height:44px}.opts input{width:24px;height:24px;accent-color:var(--go)}.opts select{width:100%}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:grid;grid-template-columns:34px 76px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+#list b{font-size:22px;text-align:right}#list img{height:62px;width:76px;object-fit:contain}
+#list .t{display:flex;flex-direction:column;line-height:1.25}#list .t [lang=en]{color:#1256a8}#list .t [lang=zh]{color:#7b2d8b}
+#list .a{display:flex;gap:6px}#list .a button{width:44px;padding:0;font-size:18px}#list button:disabled{opacity:.25;cursor:default}
+#add{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}#add .card{touch-action:auto}
+.main{background:var(--go);color:#fff;border-color:var(--go)}
+@media(max-width:520px){#list li{grid-template-columns:26px 56px minmax(0,1fr)}#list img{width:56px;height:48px}#list .a{grid-column:3}}
+.foot{font-size:14px;color:#555;margin-top:28px}
+</style>
+<main id="teacher" hidden>
+  <header class="top" style="padding:0"><h1 class="i" id="tt"></h1><button id="toC" class="main"></button></header>
+  <p class="i" id="thelp"></p>
+  <div class="opts">
+    <div><label class="l i" for="set" id="lset"></label><select id="set"></select></div>
+    <div><label class="l i" for="num" id="lnum"></label><select id="num"><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></div>
+    <fieldset id="langs"><legend class="i" id="llang"></legend>
+      <label class="c"><input type="checkbox" id="l-fi" value="fi"><span lang="fi">Suomi</span></label>
+      <label class="c"><input type="checkbox" id="l-en" value="en"><span lang="en">English</span></label>
+      <label class="c"><input type="checkbox" id="l-zh" value="zh"><span lang="zh">中文</span></label></fieldset>
+  </div>
+  <h2 class="i" id="lord"></h2><ol id="list"></ol>
+  <p><button id="reset" class="i"></button></p>
+  <h2 class="i" id="ladd"></h2><div id="add"></div>
+  <p class="foot i" id="tfoot"></p>
+  <p class="foot">Kuvat / Images / 图片: Yang Xu-Hakala, Claude-avustajan kanssa / with the AI assistant Claude.</p>
+</main>
+
+<script>
+{
+const C={ // id:[file, fi, en, zh]
+tarjotin:['tarjotin.svg','Ota tarjotin','Take a tray','拿托盘'],
+valineet:['valineet.svg','Ota haarukka, veitsi ja lusikka','Take a fork, knife and spoon','拿叉子、刀子和勺子'],
+eteenpain:['eteenpain.svg','Kävele eteenpäin','Walk forward','往前走'],
+salaatti:['salaatti.svg','Ota salaattia','Take some salad','拿沙拉'],
+kastike:['kastike.svg','Lisää salaatinkastiketta','Add salad dressing','加沙拉酱'],
+paaruoka:['paaruoka.svg','Ota pääruokaa','Take the main course','拿主菜'],
+lautasliina:['lautasliina.svg','Ota lautasliina','Take a napkin','拿餐巾纸'],
+lasi:['lasi.svg','Ota lasi','Take a glass','拿杯子'],
+vesi:['vesi.svg','Ota vettä','Take some water','接水'],
+maito:['maito.svg','Ota maitoa','Take some milk','拿牛奶'],
+leipa:['leipa.svg','Ota leipää','Take some bread','拿面包'],
+voi:['voi.svg','Levitä voita','Spread the butter','涂黄油'],
+syo:['syo.svg','Syö rauhassa','Eat calmly','慢慢吃'],
+palauta:['palauta.svg','Palauta astiat','Return your dishes','收拾好餐具'],
+ulos:['ulos.svg','Kävele ulos','Walk out','走出来'],
+aamunavaus:['aamunavaus.jpg','Aamunavaus','Morning assembly','早会'],
+tehtava:['tehtavahetki.jpg','Tehtävähetki','Task time','做作业时间'],
+ulkoilu:['ulkoilu.jpg','Ulkoilu','Outdoor time','户外活动'],
+leikkipuisto:['leikkipuisto.jpg','Leikkipuisto','Playground','游乐场'],
+keinu:['keinu_lapsi.jpg','Keinu','Swing','荡秋千'],
+kavely:['kavely.jpg','Kävely','Walk','散步'],
+musiikki:['musiikki.jpg','Musiikki','Music','音乐'],
+tabletti:['tabletti.jpg','Tabletti','Tablet','平板电脑'],
+leikki:['leikki.jpg','Leikki','Play','玩耍'],
+valinta:['oma_valinta.jpg','Oma valinta','Free choice','自由选择'],
+valipala:['valipala.jpg','Välipala','Snack','点心'],
+lepo:['lepo.jpg','Lepo','Rest','休息'],
+toiminta:['toimintaterapia.jpg','Toimintaterapia','Occupational therapy','作业治疗'],
+kerho:['iltapaivakerho.jpg','Iltapäiväkerho','After-school club','课后班'],
+taksi:['taksi.jpg','Taksi','Taxi','出租车'],
+koti:['koti.jpg','Koti','Home','家']};
+const SETS={
+lunch:{n:['Kouluruokailu','School lunch','学校午餐'],o:['tarjotin','valineet','eteenpain','salaatti','kastike','paaruoka','lautasliina','lasi','vesi','maito','leipa','voi','syo','palauta','ulos']},
+day:{n:['Koulupäivä','School day','在学校的一天'],o:['aamunavaus','tehtava','ulkoilu','musiikki','lepo','valinta','valipala','kerho','taksi','koti']}};
+const T={first:['Ensin','First','先'],then:['Sitten','Then','再'],
+pick:['Siirrä kuva vihreään ruutuun','Move a picture to the green frame','把图片放进绿色的框'],
+good:['Hienoa!','Well done!','真棒！'],again:['Kokeile toista kuvaa','Try another picture','再试一张'],
+next:['Seuraava','Next','下一组'],restart:['Alusta','Start again','重新开始'],done:['Kaikki valmista!','All done!','全部完成！'],
+teacher:['Opettaja','Teacher','老师'],child:['Oppilaan sivu','Pupil page','学生页面'],
+son:['Ääni päällä','Sound on','声音开'],soff:['Ääni pois','Sound off','声音关'],
+tt:['Opettajan sivu','Teacher page','教师页面'],
+help:['Laita toiminnot oikeaan järjestykseen. Oppilas etsii saman järjestyksen kuvilla.','Put the actions in the right order. The pupil finds the same order with pictures.','把活动按时间顺序排好，学生会用图片找出同样的先后顺序。'],
+set:['Aihe','Topic','主题'],num:['Kuvia valittavana','Pictures to choose from','可选图片数量'],lang:['Kielet','Languages','语言'],
+ord:['Järjestys','Order','顺序'],add:['Lisää kuva loppuun','Add a picture to the end','在最后加一张图片'],
+reset:['Palauta alkuperäinen järjestys','Restore the original order','恢复原来的顺序'],
+foot:['Järjestys tallentuu vain tälle laitteelle.','The order is saved on this device only.','顺序只保存在这台设备上。'],
+few:['Opettajan sivulla pitää olla vähintään kaksi kuvaa.','The teacher page needs at least two pictures.','教师页面至少要有两张图片。'],
+up:['Ylös','Up','上移'],down:['Alas','Down','下移'],rem:['Poista','Remove','删除']};
+const LG=['fi','en','zh'],$=i=>document.getElementById(i),KEY='ensin-sitten-1';
+let S={set:'lunch',langs:['fi','en','zh'],num:6,sound:true,order:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&SETS[o.set])S={...S,...o}}catch(e){}
+for(const k in SETS){const o=(S.order[k]||SETS[k].o).filter(c=>C[c]);S.order[k]=[...o]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const words=a=>LG.map((l,i)=>S.langs.includes(l)?`<span lang="${l}">${a[i]}</span>`:'').join('');
+const plain=a=>LG.map((l,i)=>S.langs.includes(l)?a[i]:'').filter(Boolean).join(' / ');
+const one=a=>a[LG.findIndex(l=>S.langs.includes(l))];
+const names=c=>C[c].slice(1),pic=c=>`<img src="img/${C[c][0]}" alt="" draggable="false">`;
+const order=()=>S.order[S.set];
+
+// sound: made in the browser, no files
+let ac;const audio=()=>{if(!S.sound)return null;try{ac=ac||new (self.AudioContext||self.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}};
+function clap(long){const a=audio();if(!a)return;const t0=a.currentTime+.02,len=long?2.6:1.2,buf=a.createBuffer(1,a.sampleRate*.05,a.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(a.sampleRate*.008));
+  for(let i=0;i<len*55;i++){const p=Math.random(),s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=buf;f.type='bandpass';f.frequency.value=900+Math.random()*1300;f.Q.value=.8;g.gain.value=.34*(1-p*.75);s.connect(f).connect(g).connect(a.destination);s.start(t0+p*len)}}
+function thud(){const a=audio();if(!a)return;[[294,0],[220,.2]].forEach(([f,at])=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+.02+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.2)})}
+
+// pupil page. at = first step of the pair, step = 0 or 1 (green frame), 2 = pair ready
+let at=0,step=0,pool=[],miss=0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function deal(){const o=order(),need=[...new Set(o.slice(at,at+2))],later=shuffle([...new Set(o.slice(at+2))]),past=shuffle([...new Set(o.slice(0,at))]);
+  pool=shuffle([...new Set([...need,...later,...past])].slice(0,Math.max(S.num,need.length)));step=0;miss=0}
+function say(a){$('msg').innerHTML=a?words(a):''}
+function drawChild(){const o=order(),few=o.length<2;
+  $('setname').innerHTML=words(SETS[S.set].n);$('toT').textContent=one(T.teacher);
+  $('snd').textContent=S.sound?'♪':'♪̸';$('snd').setAttribute('aria-pressed',S.sound);$('snd').setAttribute('aria-label',plain(S.sound?T.son:T.soff));$('snd').title=plain(S.sound?T.son:T.soff);$('snd').style.opacity=S.sound?1:.45;
+  const n=Math.min(o.length,at+step);$('bar').innerHTML=o.map((_,i)=>`<i class="${i<n?'d':''}"></i>`).join('');$('bar').setAttribute('aria-label',n+' / '+o.length);
+  [0,1].forEach(k=>{const s=$('s'+k),c=o[at+k],filled=step>k;
+    s.className='slot'+(few?'':filled?' ok':step===k&&c?' go':'');
+    s.children[0].innerHTML=words(k?T.then:T.first);s.children[1].innerHTML=filled&&c?pic(c):'';s.children[2].innerHTML=filled&&c?words(names(c)):''});
+  const end=at+step>=o.length;
+  $('flow').classList.toggle('run',!few&&step===1&&!end);
+  $('next').hidden=few||!(step===2||end);$('next').innerHTML=words(end?T.restart:T.next);
+  const ready=few||step===2||end;
+  $('pool').style.setProperty('--n',Math.max(2,Math.min(8,S.num)));$('pool').style.setProperty('--c',S.num<=4?2:S.num===6?3:4);
+  $('pool').innerHTML=pool.map(c=>{const used=ready||(step===1&&c===o[at]&&c!==o[at+1]);
+    return `<button class="card w${!used&&miss>1&&c===o[at+step]?' hint':''}" data-c="${c}" ${used?'disabled style="visibility:hidden"':''}>${pic(c)}${words(names(c))}</button>`}).join('');
+  if(few)say(T.few)}
+function put(c,el){const o=order();if(step>1)return;
+  if(c===o[at+step]){step++;miss=0;const end=at+step>=o.length;clap(end);drawChild();say(end?T.done:step===2?T.good:T.pick);if(!$('next').hidden)$('next').focus({preventScroll:true});return true}
+  miss++;thud();say(T.again);
+  if(miss===2)drawChild();
+  const b=document.querySelector(`#pool [data-c="${c}"]`);if(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}return false}
+function begin(){at=0;deal();drawChild();if(order().length>1)say(T.pick)}
+$('next').onclick=()=>{if(at+step>=order().length)return begin();at+=2;deal();drawChild();say(T.pick)};
+$('snd').onclick=()=>{S.sound=!S.sound;save();drawChild()};
+
+let D=null;const P=$('pool');
+P.addEventListener('pointerdown',e=>{const b=e.target.closest('.card');if(!b||D||e.button)return;audio();
+  const r=b.getBoundingClientRect();D={b,id:e.pointerId,x:e.clientX,y:e.clientY,r,g:null};try{b.setPointerCapture(e.pointerId)}catch(x){}});
+P.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const dx=e.clientX-D.x,dy=e.clientY-D.y;
+  if(!D.g){if(Math.hypot(dx,dy)<8)return;const g=D.g=D.b.cloneNode(true);g.removeAttribute('data-c');g.classList.remove('no');g.classList.add('drag');g.setAttribute('aria-hidden','true');g.tabIndex=-1;
+    Object.assign(g.style,{left:D.r.left+'px',top:D.r.top+'px',width:D.r.width+'px',height:D.r.height+'px'});document.body.append(g);D.b.classList.add('ghost')}
+  D.g.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`;$('s'+step)?.classList.toggle('over',hit(e))});
+const hit=e=>{const s=$('s'+step);if(!s)return false;const r=s.getBoundingClientRect(),m=24;return e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m};
+function drop(e,cancel){if(!D||e.pointerId!==D.id)return;const d=D;D=null;const c=d.b.dataset.c;
+  [0,1].forEach(k=>$('s'+k).classList.remove('over'));
+  if(!d.g){if(!cancel)put(c);return}
+  d.b.classList.remove('ghost');
+  if(!cancel&&hit(e)&&put(c)){d.g.remove();return}
+  d.g.classList.add('back');d.g.style.transform='none';setTimeout(()=>d.g.remove(),360)}
+P.addEventListener('pointerup',e=>drop(e));P.addEventListener('pointercancel',e=>drop(e,true));
+P.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('.card');if(b){audio();put(b.dataset.c)}}});
+P.addEventListener('contextmenu',e=>e.preventDefault());
+
+// teacher page
+function drawTeacher(){const o=order();
+  [['tt','tt'],['thelp','help'],['lset','set'],['lnum','num'],['llang','lang'],['lord','ord'],['ladd','add'],['reset','reset'],['tfoot','foot']].forEach(([i,k])=>$(i).innerHTML=words(T[k]));
+  $('toC').textContent=one(T.child);
+  $('set').innerHTML=Object.keys(SETS).map(k=>`<option value="${k}">${plain(SETS[k].n)}</option>`).join('');$('set').value=S.set;$('num').value=S.num;
+  LG.forEach(l=>$('l-'+l).checked=S.langs.includes(l));
+  $('list').innerHTML=o.map((c,i)=>{const nm=plain(names(c)),b=(a,t,s,x)=>`<button data-a="${a}" data-i="${i}" aria-label="${plain(t)}: ${nm}" ${x?'disabled':''}>${s}</button>`;
+    return `<li><b>${i+1}</b>${pic(c)}<div class="t">${words(names(c))}</div><div class="a">${b('up',T.up,'▲',!i)}${b('down',T.down,'▼',i===o.length-1)}${b('rem',T.rem,'✕')}</div></li>`}).join('');
+  $('add').innerHTML=Object.keys(C).filter(c=>!o.includes(c)).map(c=>`<button class="card w" data-c="${c}">${pic(c)}${words(names(c))}</button>`).join('')}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=order(),i=+b.dataset.i,a=b.dataset.a;let j=i;
+  if(a==='rem')o.splice(i,1);else{j=a==='up'?i-1:i+1;[o[i],o[j]]=[o[j],o[i]]}save();drawTeacher();
+  const q=s=>$('list').querySelector(s);(q(`[data-a="${a}"][data-i="${j}"]:not(:disabled)`)||q(`[data-i="${Math.min(j,o.length-1)}"]:not(:disabled)`)||$('reset')).focus()};
+$('add').onclick=e=>{const b=e.target.closest('.card');if(b){order().push(b.dataset.c);save();drawTeacher()}};
+$('reset').onclick=()=>{S.order[S.set]=[...SETS[S.set].o];save();drawTeacher()};
+$('set').onchange=e=>{S.set=e.target.value;save();drawTeacher()};
+$('num').onchange=e=>{S.num=+e.target.value;save()};
+$('langs').onchange=()=>{const l=LG.filter(x=>$('l-'+x).checked);if(l.length)S.langs=l;save();drawTeacher()};
+
+function route(){const t=location.hash==='#teacher';$('teacher').hidden=!t;$('child').hidden=t;if(t)drawTeacher();else begin();scrollTo(0,0)}
+$('toT').onclick=()=>{location.hash='teacher'};$('toC').onclick=()=>{location.hash='pupil'};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body></html>
