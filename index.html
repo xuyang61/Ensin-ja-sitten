@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--go:#2e9d4f;--ink:#1c1c1c;--sand:#f4ecdc;--line:#b9b2a3}
+:root{color-scheme:light;--go:#1f7a3a;--ink:#1c1c1c;--sand:#f4ecdc;--line:#857d6d}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 Andika,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -30,12 +30,12 @@ img{display:block;max-width:100%}
 .slot h2{margin:0;font-size:clamp(15px,2.6vw,28px);text-align:center;line-height:1.2}
 .slot .pic{position:relative;min-height:0}.slot .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .slot .cap{font-size:clamp(14px,2vw,22px);justify-content:center}
-.slot.go{border:7px solid var(--go);background:#dff5e4;animation:glow 1.6s ease-in-out infinite}
+.slot.go{border:7px solid var(--go);background:#dff5e4;animation:glow 1.5s ease-in-out 3}
 .slot.ok{border:5px solid var(--ink)}
 .slot.over{background:#b6e8c2}
 @keyframes glow{50%{box-shadow:0 0 0 10px #2e9d4f33}}
 #flow{align-self:center;width:100%}#flow path{fill:#d8d2c5}
-#flow.run path{fill:var(--go);animation:run 1.2s linear infinite}#flow.run path:nth-child(2){animation-delay:.2s}#flow.run path:nth-child(3){animation-delay:.4s}
+#flow.run path{fill:var(--go);animation:run 1.2s linear 3}#flow.run path:nth-child(2){animation-delay:.2s}#flow.run path:nth-child(3){animation-delay:.4s}
 @keyframes run{0%{opacity:.15;transform:translateX(-10px)}45%{opacity:1;transform:none}100%{opacity:.15;transform:translateX(10px)}}
 .say{min-height:60px;display:flex;gap:12px;align-items:center;justify-content:center;padding:6px 16px;font-size:17px;text-align:center}
 #next{background:var(--go);color:#fff;border-color:var(--go);font-size:19px;min-height:52px;padding:4px 24px}#next span{color:#fff!important}#next span::before{color:#fff!important}
@@ -46,8 +46,8 @@ img{display:block;max-width:100%}
 .card.drag{position:fixed;z-index:9;margin:0;pointer-events:none;box-shadow:0 10px 24px #0004}
 .card.back{transition:transform .35s ease-out}
 .card.ghost{opacity:.25}
-@keyframes no{25%{transform:translateX(-10px)}50%{transform:translateX(9px)}75%{transform:translateX(-6px)}}
-.card.no{animation:no .4s}
+@keyframes no{50%{transform:translateY(-10px)}}
+.card.no{animation:no .6s ease-in-out}
 @media(min-width:700px){#pool{grid-template-columns:repeat(var(--n,6),minmax(0,170px))}}
 @media(max-width:699px){#child{min-height:660px}.top{padding:6px 12px}.top h1{font-size:16px}#bar{flex:none;width:70px;gap:2px}#bar i{height:8px}.stage{padding:2px 10px}.slot{border-radius:16px;padding:5px}.say{font-size:14px;line-height:1.25;min-height:54px;padding:4px 10px}#pool{gap:6px;padding:8px 8px max(8px,env(safe-area-inset-bottom))}.card{padding:4px 2px;font-size:13px;line-height:1.1}.card img{height:54px}}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
@@ -91,6 +91,7 @@ img{display:block;max-width:100%}
     <fieldset id="langs"><legend class="i" id="llang"></legend>
       <label class="c"><input type="checkbox" id="l-fi" value="fi"><span lang="fi">Suomi</span></label>
       <label class="c"><input type="checkbox" id="l-en" value="en"><span lang="en">English</span></label></fieldset>
+    <div><span class="l i" id="lson"></span><label class="c"><input type="checkbox" id="son"><span class="i" id="lson2"></span></label></div>
     <div><span class="l i" id="lpar"></span><label class="c"><input type="checkbox" id="par"><span class="i" id="lpar2"></span></label></div>
   </div>
   <h2 class="i" id="lord"></h2><ol id="list"></ol>
@@ -146,6 +147,7 @@ son:['Ääni päällä','Sound on'],soff:['Ääni pois','Sound off'],
 tt:['Opettajan sivu','Teacher page'],
 help:['Laita toiminnot oikeaan järjestykseen. Oppilas etsii saman järjestyksen kuvilla.','Put the actions in the right order. The pupil finds the same order with pictures.'],
 set:['Aihe','Topic'],num:['Kuvia valittavana','Pictures to choose from'],lang:['Kielet','Languages'],
+sndl:['Ääni','Sound'],sndl2:['Iloinen sävelmä oikeasta kuvasta','Happy tune for a right picture'],
 par:['Palkinto','Reward'],par2:['Ilotulitus ja konfetti','Fireworks and confetti'],
 ord:['Järjestys','Order'],add:['Lisää kuva loppuun','Add a picture to the end'],
 reset:['Palauta alkuperäinen järjestys','Restore the original order'],
@@ -153,7 +155,7 @@ foot:['Järjestys tallentuu vain tälle laitteelle.','The order is saved on this
 few:['Opettajan sivulla pitää olla vähintään kaksi kuvaa.','The teacher page needs at least two pictures.'],
 up:['Ylös','Up'],down:['Alas','Down'],rem:['Poista','Remove']};
 const LG=['fi','en'],$=i=>document.getElementById(i),KEY='ensin-sitten-1';
-let S={set:'lunch',langs:['fi','en'],num:6,sound:true,party:true,order:{}};
+let S={set:'lunch',langs:['fi','en'],num:6,sound:false,party:false,order:{}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&SETS[o.set])S={...S,...o}}catch(e){}
 S.langs=LG.filter(l=>S.langs.includes(l));if(!S.langs.length)S.langs=[...LG];
 for(const k in SETS){const o=(S.order[k]||SETS[k].o).filter(c=>C[c]);S.order[k]=[...o]}
@@ -192,7 +194,6 @@ let idle=0;function tick(){const v=$('sky'),g=v.getContext('2d');g.clearRect(0,0
   for(const b of bits){b.x+=b.vx;b.y+=b.vy;if(b.round){b.vx*=.97;b.vy=b.vy*.97+.09}else{b.a+=.09;b.x+=Math.sin(b.a)*.8}
     g.globalAlpha=Math.min(1,b.l*1.6);g.fillStyle=b.c;if(b.round){g.beginPath();g.arc(b.x,b.y,b.s/2,0,7);g.fill()}else{g.save();g.translate(b.x,b.y);g.rotate(b.a);g.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);g.restore()}}
   idle=bits.length?0:idle+1;raf=idle<150?requestAnimationFrame(tick):0;if(!raf)idle=0}
-function thud(){const a=audio();if(!a)return;[[294,0],[220,.2]].forEach(([f,at])=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+.02+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.2)})}
 
 // pupil page. at = first step of the pair, step = 0 or 1 (green frame), 2 = pair ready
 let at=0,step=0,pool=[],miss=0;
@@ -202,7 +203,7 @@ function deal(){const o=order(),need=[...new Set(o.slice(at,at+2))],later=shuffl
 function say(a){$('msg').innerHTML=a?words(a):''}
 function drawChild(){const o=order(),few=o.length<2;
   $('setname').innerHTML=words(SETS[S.set].n);$('toT').textContent=one(T.teacher);
-  $('snd').textContent=S.sound?'♪':'♪̸';$('snd').setAttribute('aria-pressed',S.sound);$('snd').setAttribute('aria-label',plain(S.sound?T.son:T.soff));$('snd').title=plain(S.sound?T.son:T.soff);$('snd').style.opacity=S.sound?1:.45;
+  $('snd').textContent=S.sound?'♪':'♪̸';$('snd').setAttribute('aria-pressed',S.sound);$('snd').setAttribute('aria-label',plain(S.sound?T.son:T.soff));$('snd').title=plain(S.sound?T.son:T.soff);$('snd').style.borderStyle=S.sound?'solid':'dashed';document.documentElement.lang=S.langs.includes('fi')?'fi':'en';
   const n=Math.min(o.length,at+step);$('bar').innerHTML=o.map((_,i)=>`<i class="${i<n?'d':''}"></i>`).join('');$('bar').setAttribute('aria-label',n+' / '+o.length);
   [0,1].forEach(k=>{const s=$('s'+k),c=o[at+k],filled=step>k;
     s.className='slot'+(few?'':filled?' ok':step===k&&c?' go':'');
@@ -216,12 +217,14 @@ function drawChild(){const o=order(),few=o.length<2;
     return `<button class="card w${!used&&miss>1&&c===o[at+step]?' hint':''}" data-c="${c}" ${used?'disabled style="visibility:hidden"':''}>${pic(c)}${words(names(c))}</button>`}).join('');
   if(few)say(T.few)}
 function put(c,el){const o=order();if(step>1)return;
-  if(c===o[at+step]){step++;miss=0;const end=at+step>=o.length;const slot=$('s'+(step-1)),n=end?3:step;joy(n);drawChild();party(n,slot);say(end?T.done:step===2?T.good:T.pick);if(!$('next').hidden)$('next').focus({preventScroll:true});return true}
-  miss++;thud();say(T.again);
-  if(miss===2)drawChild();
+  if(c===o[at+step]){step++;miss=0;const end=at+step>=o.length;const slot=$('s'+(step-1)),n=end?3:step;joy(n);drawChild();party(n,slot);say(end?T.done:step===2?T.good:T.pick);if(!$('next').hidden)$('next').focus({preventScroll:true});else keep();return true}
+  miss++;say(T.again); // no sound for a picture that does not fit
+  if(miss===2){drawChild();keep()}
   const b=document.querySelector(`#pool [data-c="${c}"]`);if(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}return false}
+// after a redraw the old button is gone: keep the keyboard focus on a picture (WCAG 2.4.3)
+function keep(){const b=[...document.querySelectorAll('#pool .card:not(:disabled)')];(b.find(x=>x.classList.contains('hint'))||b[0])?.focus({preventScroll:true})}
 function begin(){at=0;deal();drawChild();if(order().length>1)say(T.pick)}
-$('next').onclick=()=>{if(at+step>=order().length)return begin();at+=2;deal();drawChild();say(T.pick)};
+$('next').onclick=()=>{if(at+step>=order().length)return begin();at+=2;deal();drawChild();say(T.pick);keep()};
 $('snd').onclick=()=>{S.sound=!S.sound;save();drawChild()};
 
 let D=null;const P=$('pool');
@@ -244,9 +247,9 @@ P.addEventListener('contextmenu',e=>e.preventDefault());
 
 // teacher page
 function drawTeacher(){const o=order();
-  [['tt','tt'],['thelp','help'],['lset','set'],['lnum','num'],['llang','lang'],['lpar','par'],['lpar2','par2'],['lord','ord'],['ladd','add'],['reset','reset'],['tfoot','foot']].forEach(([i,k])=>$(i).innerHTML=words(T[k]));
+  [['tt','tt'],['thelp','help'],['lset','set'],['lnum','num'],['llang','lang'],['lson','sndl'],['lson2','sndl2'],['lpar','par'],['lpar2','par2'],['lord','ord'],['ladd','add'],['reset','reset'],['tfoot','foot']].forEach(([i,k])=>$(i).innerHTML=words(T[k]));
   $('toC').textContent=one(T.child);
-  $('set').innerHTML=Object.keys(SETS).map(k=>`<option value="${k}">${plain(SETS[k].n)}</option>`).join('');$('set').value=S.set;$('num').value=S.num;$('par').checked=S.party;
+  $('set').innerHTML=Object.keys(SETS).map(k=>`<option value="${k}">${plain(SETS[k].n)}</option>`).join('');$('set').value=S.set;$('num').value=S.num;$('par').checked=S.party;$('son').checked=S.sound;
   LG.forEach(l=>$('l-'+l).checked=S.langs.includes(l));
   $('list').innerHTML=o.map((c,i)=>{const nm=plain(names(c)),b=(a,t,s,x)=>`<button data-a="${a}" data-i="${i}" aria-label="${plain(t)}: ${nm}" ${x?'disabled':''}>${s}</button>`;
     return `<li><b>${i+1}</b>${pic(c)}<div class="t">${words(names(c))}</div><div class="a">${b('up',T.up,'▲',!i)}${b('down',T.down,'▼',i===o.length-1)}${b('rem',T.rem,'✕')}</div></li>`}).join('');
@@ -258,6 +261,7 @@ $('add').onclick=e=>{const b=e.target.closest('.card');if(b){order().push(b.data
 $('reset').onclick=()=>{S.order[S.set]=[...SETS[S.set].o];save();drawTeacher()};
 $('set').onchange=e=>{S.set=e.target.value;save();drawTeacher()};
 $('num').onchange=e=>{S.num=+e.target.value;save()};
+$('son').onchange=e=>{S.sound=e.target.checked;save()};
 $('par').onchange=e=>{S.party=e.target.checked;save()};
 $('langs').onchange=()=>{const l=LG.filter(x=>$('l-'+x).checked);if(l.length)S.langs=l;save();drawTeacher()};
 
